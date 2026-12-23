@@ -31,7 +31,8 @@ LazyData: true
 Suggests: 
     jsonlite,
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.2.0)
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.1
 VignetteBuilder: knitr

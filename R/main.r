@@ -6,9 +6,18 @@
 #' @return No return value. If visidata is not installed, the function stops execution.
 #' @export
 check_vd <- function() {
-  if (system("vd --version", ignore.stdout = TRUE, ignore.stderr = TRUE) != 0) {
-    stop("visidata is not installed. Please install visidata and try again.", call. = FALSE)
+  cmds <- if (.Platform$OS.type == "windows") {
+    c("visidata", "vd")
+  } else {
+    c("vd", "visidata")
   }
+  for (cmd in cmds) {
+    if (nzchar(Sys.which(cmd)) &&
+        system(paste(cmd, "--version"), ignore.stdout = TRUE, ignore.stderr = TRUE) == 0) {
+      return(invisible(NULL))
+    }
+  }
+  stop("visidata is not installed. Please install visidata and try again.", call. = FALSE)
 }
 
 #' Open dataframe using visidata
